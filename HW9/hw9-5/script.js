@@ -86,21 +86,29 @@ coursesArray.forEach(course => {
 
     // 2. Додаємо заголовок курсу
     const form = document.createElement('form');
+    form.style.display = 'flex';
+    form.style.flexDirection = 'column';
+    form.style.gap = '20px';
+    form.style.maxWidth = '300px';
     const input = document.createElement('input');
     input.type = 'text';
-    const title = document.createElement('h2');
-    title.innerText =`title:'${course.title}'`;
-    input.value = title.innerText;
+    const h2 = document.createElement('h2');
+    h2.innerText = `title:'${course.title}'`;
+    input.value = h2.innerText;
+    //courseDiv.appendChild(h2);
     form.appendChild(input);
     courseDiv.appendChild(form);
     //document.body.appendChild(div);
     const form1 = document.createElement('form');
+    form1.style.display = 'flex';
+    form1.style.flexDirection = 'column';
+    form1.style.gap = '20px';
+    form1.style.maxWidth = '300px';
     const input1 = document.createElement('input');
     input.type = 'text';
     const p = document.createElement('p');
-    p.innerText = `monthDuration:'${course.monthDuration}' , hourDuration:'${course.hourDuration}',`;
-    input.value = p.innerText;
-    courseDiv.appendChild(p);
+    p.innerText = `monthDuration:'${course.monthDuration}' , hourDuration:'${course.hourDuration}'`;
+    input1.value = p.innerText;
     form1.appendChild(input1);
     courseDiv.appendChild(form1);
 
@@ -121,29 +129,29 @@ coursesArray.forEach(course => {
     document.body.appendChild(courseDiv);
 });
 // Спочатку знаходимо всі h2 та p на сторінці
-const headings = document.querySelectorAll('h2');
-const paragraphs = document.querySelectorAll('p');
+//const headings = document.querySelectorAll('h2');
+//const paragraphs = document.querySelectorAll('p');
 
 // Створюємо головну форму
-const form = document.createElement('form');
-form.style.display = 'flex';
-form.style.flexDirection = 'column';
-form.style.gap = '15px';
-form.style.maxWidth = '400px';
+//const form = document.createElement('form');
+//form.style.display = 'flex';
+//form.style.flexDirection = 'column';
+//form.style.gap = '15px';
+//form.style.maxWidth = '400px';
 
 // 1. Перетворюємо всі <h2> на інпути для заголовків
-headings.forEach((h2) => {
-    const label = document.createElement('label');
-    label.textContent = 'Заголовок:';
+//headings.forEach((h2) => {
+   // const label = document.createElement('label');
+    //label.textContent = 'Заголовок:';
 
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.value = h2.textContent; // Беремо текст з h2
-    input.style.fontSize = '1.2em';
-    input.style.fontWeight = 'bold';
+   // const input = document.createElement('input');
+    //input.type = 'text';
+    //input.value = h2.textContent; // Беремо текст з h2
+   // input.style.fontSize = '1.2em';
+    //input.style.fontWeight = 'bold';
 
-    label.appendChild(input);
-    form.appendChild(label);
+    //label.appendChild(input);
+    //form.appendChild(label);})
 
 
 

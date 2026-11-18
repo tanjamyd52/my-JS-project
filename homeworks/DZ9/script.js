@@ -84,25 +84,44 @@ coursesArray.forEach(course => {
     // 1. Створюємо блок для самого курсу
     const courseDiv = document.createElement('div');
     // 2. Додаємо заголовок курсу
-        const title = document.createElement('h2');
-    title.innerText =`title:'${course.title}'`;
-    courseDiv.appendChild(title);
-       const p = document.createElement('p');
-    p.innerText = `monthDuration:'${course.monthDuration}' , hourDuration:'${course.hourDuration}',`;
-        courseDiv.appendChild(p);
-    // 3. Створюємо батьківський тег списку (<ul>)
+    const title = document.createElement('h2');
+    const form = document.createElement('form');
+    form.style.display = 'flex';
+    form.style.flexDirection = 'column';
+    form.style.gap = '20px';
+    form.style.maxWidth = '300px';
+    const input = document.createElement('input');
+    input.type = 'text';
+    title.innerText = `title:'${course.title}'`;
+    input.value = title.innerText;
+    form.appendChild(input);
+    courseDiv.appendChild(form);
+    //формуємо властивості курсу
+    const form1 = document.createElement('form');
+    form1.style.display = 'flex';
+    form1.style.flexDirection = 'column';
+    form1.style.gap = '20px';
+    form1.style.maxWidth = '300px';
+    const input1 = document.createElement('input');
+    input1.type = 'text';
+    const p = document.createElement('p');
+    p.innerText = `monthDuration:'${course.monthDuration}' , hourDuration:'${course.hourDuration}'`;
+    input1.value = p.innerText;
+    form1.appendChild(input1);
+    courseDiv.appendChild(form1);
+    // 4. Створюємо батьківський тег списку (<ul>)
     const ul = document.createElement('ul');
     ul.innerText = `modules:`;
-    // 4. Перебираємо масив модулів та створюємо для кожного тег <li> (ліжку)
+    // 5. Перебираємо масив модулів та створюємо для кожного тег <li> (ліжку)
     course.modules.forEach(module => {
         const li = document.createElement('li');
-        li.innerText =`'${module}'`;
+        li.innerText = `'${module}'`;
         ul.appendChild(li); // додаємо ліжку в список
     });
 
-    // 5. Додаємо готовий список модулів у блок курсу
+    // 6. Додаємо готовий список модулів у блок курсу
     courseDiv.appendChild(ul);
 
-    // 6. Виводимо все на сторінку
+    // 7. Виводимо все на сторінку
     document.body.appendChild(courseDiv);
 });
