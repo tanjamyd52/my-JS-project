@@ -1,0 +1,11 @@
+//#Jg0gPO00
+// створити конвертор ваги з кг в фунти. дані заповнюються через інпут. При введенні даних обрахунок стається<br>
+// миттєво, без натискань додаткових кнопок
+//
+const input = document.getElementById('xxx');
+  // 1 кг - 2ю2 фунта
+const resultDiv = document.getElementById('result');
+    input.oninput = function () {
+resultDiv.innerText = +this.value * 2.2;
+    }
+

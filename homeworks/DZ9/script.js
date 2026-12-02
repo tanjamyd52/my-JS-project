@@ -96,7 +96,7 @@ coursesArray.forEach(course => {
     input.value = title.innerText;
     form.appendChild(input);
     courseDiv.appendChild(form);
-    //формуємо властивості курсу
+    //3.формуємо властивості курсу
     const form1 = document.createElement('form');
     form1.style.display = 'flex';
     form1.style.flexDirection = 'column';

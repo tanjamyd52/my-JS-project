@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"
+    content="width=device-width, user-scalable=no,  initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Пагінація</title>
+
+</head>
+<body>
+<ul id="list"></ul>
+<button type="button" id="prev">Prev</button>
+<button type="button" id="next">Next</button>
+<script>
+
+ // #NKB0tgWIK1G
+ // ***PAGINATION
+ // зробити масив на 100 об'єктів та дві кнопки prev next
+ // при завантаженні сторінки з'являються перші 10 об'єктів.
+ // При натисканні next виводяться наступні 10 об'єктів
+ // При натисканні prev виводяться попередні 10 об'єктів
+ // 1. Генеруємо масив на 100 об'єктів
+ const items = Array.from({ length: 100 }, (_, i) => ({
+     id: i + 1,
+     title: `Елемент №${i + 1}`,
+
+ }));
+//console.log(Array);
+ //2. Налаштування пагінації
+ let currentPage = 1;
+ const itemsPerPage = 10;
+ //3.елементи зі сторінки
+  const listElement = document.getElementById('list');
+  const prevBtn = document.getElementById('prev');
+   const nextBtn = document.getElementById('next');
+
+ // 4. Функція відображення потрібних 10 елементів
+ function renderList() {
+     // Вираховуємо початковий та кінцевий індекси для slice
+     const startIndex = (currentPage - 1) * itemsPerPage;
+     const endIndex = startIndex + itemsPerPage;
+     // Беремо шматок масиву на 10 елементів
+     const currentItems = items.slice(startIndex, endIndex);
+
+     // Очищаємо список і додаємо нові елементи
+     listElement.innerHTML = currentItems
+         .map(item => `<li>${item.title}</li>`)
+         .join('');
+
+     // Блокуємо кнопки на межах списку
+     prevBtn.disabled = currentPage === 1;
+     nextBtn.disabled = endIndex >= items.length;
+ }
+ //5.клікі на кнопки
+ prevBtn.addEventListener('click', () => {
+     if (currentPage > 1) {
+         currentPage--;
+         renderList();
+     }
+ });
+ nextBtn.addEventListener('click', () => {
+     if (currentPage * itemsPerPage < items.length) {
+         currentPage++;
+         renderList();
+     }
+ });
+
+ // 6. Перший запуск при завантаженні сторінки
+ renderList();
+</script>
+</body>
+</html>
